@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.bigdata.web.mapper.MyPageMapper">
+	<!-- [GET] /api/mypage/user?userId={userId} 마이페이지 - 사용자 정보 조회 (테이블: tb_user, 
+		tb_dept, tb_company) -->
+	<!-- (기존 개인/부서용) -->
+	<select id="selectUserInfo" parameterType="String"
+		resultType="kr.bigdata.web.entity.UserInfo">
+		SELECT
+		u.user_id AS userId,
+		u.user_name AS userName,
+		u.email
+		AS email,
+		CASE 
+			WHEN d.dept_name IS NOT NULL THEN 'department'
+			ELSE 'personal'
+		END AS userType,
+		u.created_at AS createdAt,
+		d.dept_name
+		AS deptName,
+		c.busi_name AS busiName,
+		u.busi_num AS busiNum,
+		c.busi_tel
+		AS busiTel,
+		c.busi_addr AS busiAddr
+		FROM tb_user u
+		LEFT JOIN tb_company c
+		ON u.busi_num = c.busi_num
+		LEFT JOIN tb_dept d ON u.dept_idx =
+		d.dept_idx
+		WHERE u.user_id = #{userId}
+	</select>
+
+	<!-- 기업회원 전용 -->
+	<select id="selectCompanyInfo" parameterType="String"
+		resultType="kr.bigdata.web.entity.UserInfo">
+		SELECT
+		busi_num AS busiNum,
+		busi_name AS busiName,
+		busi_addr
+		AS busiAddr,
+		busi_tel AS busiTel,
+		email AS email,
+		NULL AS userName,
+		NULL
+		AS createdAt,
+		NULL AS deptName,
+		'company' AS userType
+		FROM tb_company
+		WHERE
+		busi_num = #{busiNum}
+	</select>
+
+	<!-- 개인/부서회원 실험 데이터 조회 -->
+	<select id="selectExperimentsByUserId" parameterType="String"
+		resultType="kr.bigdata.web.entity.Experiment">
+		/* MyPageMapper.selectExperimentsByUserId */
+		SELECT
+		o.strength_idx AS id,
+		s.user_id,
+		'personal' AS user_type,
+		CONCAT('Al-', o.si, 'Si-', o.cu, 'Cu-', o.fe, 'Fe') AS alloy,
+		o.first_temperature AS temperature,
+		o.first_time AS duration,
+		ROUND(o.r2_score * 100, 2) AS efficiency,
+		'COMPLETED' AS status,
+		s.busi_num,
+		NULL AS dept_idx,
+		o.search_time AS created_at,
+		DATE_FORMAT(o.search_time, '%Y-%m-%d') AS date,
+		JSON_OBJECT(
+			'efficiency_data', JSON_ARRAY(
+				JSON_OBJECT('name', '용체화1차', 'temperature', o.first_temperature, 'time', o.first_time),
+				JSON_OBJECT('name', '용체화2차', 'temperature', o.second_temperature, 'time', o.second_time),
+				JSON_OBJECT('name', '시효경화처리', 'temperature', o.aging_temperature, 'time', o.aging_time)
+			),
+			'materials_data', JSON_ARRAY(
+				JSON_OBJECT('component', 'Al', 'percentage', o.al),
+				JSON_OBJECT('component', 'Si', 'percentage', o.si),
+				JSON_OBJECT('component', 'Cu', 'percentage', o.cu),
+				JSON_OBJECT('component', 'Fe', 'percentage', o.fe),
+				JSON_OBJECT('component', 'Mn', 'percentage', o.mn),
+				JSON_OBJECT('component', 'Mg', 'percentage', o.mg),
+				JSON_OBJECT('component', 'Sc', 'percentage', o.sc),
+				JSON_OBJECT('component', 'Zr', 'percentage', o.zr)
+			)
+		) AS detailDataJson,
+		s.ultimate_tensile_strength,
+		s.yield_strength,
+		s.hardness,
+		s.elongation
+		FROM tb_output o
+		JOIN tb_al_strength s ON o.strength_idx = s.strength_idx
+		WHERE s.user_id = #{userId}
+		ORDER BY o.search_time DESC
+	</select>
+
+	<!-- 기업회원 실험 데이터 조회 -->
+	<select id="selectExperimentsByCompany" parameterType="String"
+		resultType="kr.bigdata.web.entity.Experiment">
+		/* MyPageMapper.selectExperimentsByCompany */
+		SELECT
+		o.strength_idx AS id,
+		s.user_id,
+		'company' AS user_type,
+		CONCAT('Al-', o.si, 'Si-', o.cu, 'Cu-', o.fe, 'Fe') AS alloy,
+		o.first_temperature AS temperature,
+		o.first_time AS duration,
+		ROUND(o.r2_score * 100, 2) AS efficiency,
+		'COMPLETED' AS status,
+		s.busi_num,
+		NULL AS dept_idx,
+		o.search_time AS created_at,
+		DATE_FORMAT(o.search_time, '%Y-%m-%d') AS date,
+		JSON_OBJECT(
+			'efficiency_data', JSON_ARRAY(
+				JSON_OBJECT('name', '용체화1차', 'temperature', o.first_temperature, 'time', o.first_time),
+				JSON_OBJECT('name', '용체화2차', 'temperature', o.second_temperature, 'time', o.second_time),
+				JSON_OBJECT('name', '시효경화처리', 'temperature', o.aging_temperature, 'time', o.aging_time)
+			),
+			'materials_data', JSON_ARRAY(
+				JSON_OBJECT('component', 'Al', 'percentage', o.al),
+				JSON_OBJECT('component', 'Si', 'percentage', o.si),
+				JSON_OBJECT('component', 'Cu', 'percentage', o.cu),
+				JSON_OBJECT('component', 'Fe', 'percentage', o.fe),
+				JSON_OBJECT('component', 'Mn', 'percentage', o.mn),
+				JSON_OBJECT('component', 'Mg', 'percentage', o.mg),
+				JSON_OBJECT('component', 'Sc', 'percentage', o.sc),
+				JSON_OBJECT('component', 'Zr', 'percentage', o.zr)
+			)
+		) AS detailDataJson,
+		s.ultimate_tensile_strength,
+		s.yield_strength,
+		s.hardness,
+		s.elongation
+		FROM tb_output o
+		JOIN tb_al_strength s ON o.strength_idx = s.strength_idx
+		WHERE s.busi_num = #{busiNum}
+		ORDER BY o.search_time DESC
+	</select>
+
+</mapper>
+	
+	

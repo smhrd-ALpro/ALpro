@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.bigdata.web.mapper.QuestionMapper">
+
+  <!-- 컬럼 목록 재사용 -->
+   <sql id="BASE_COLUMNS">
+  q.question_idx   AS id,
+  q.user_id        AS authorId,
+  q.question_title AS title,
+  q.question_content AS content,
+  q.question_file  AS fileUrl,
+  q.created_at     AS createdAt,
+  q.status		   AS status
+</sql>
+  
+  <!-- 상태만 변경 -->
+	<update id="updateStatus">
+	  UPDATE tb_question
+	  SET status = #{status}
+	  WHERE question_idx = #{questionIdx}
+	</update>
+
+  <!-- ① 전체 목록 -->
+   <select id="selectQuestionList" resultType="kr.bigdata.web.entity.Question">
+  SELECT <include refid="BASE_COLUMNS"/>
+  FROM tb_question q
+  ORDER BY q.question_idx DESC
+</select>
+
+  <!-- ② 단건 조회 -->
+  <select id="selectQuestionByIdx" resultType="kr.bigdata.web.entity.Question">
+  SELECT <include refid="BASE_COLUMNS"/>
+  FROM tb_question q
+  WHERE q.question_idx = #{questionIdx}
+</select>
+
+  <!-- ③ 등록 -->
+  <insert id="insertQuestion" parameterType="kr.bigdata.web.entity.Question" useGeneratedKeys="true" keyProperty="id" keyColumn="question_idx">
+    INSERT INTO tb_question
+      (user_id, question_title, question_content, question_file, created_at, status)
+    VALUES
+      (#{authorId}, #{title}, #{content}, #{fileUrl}, NOW(), #{status})
+  </insert>
+
+  <!-- ④ 수정 -->
+  <update id="updateQuestion" parameterType="kr.bigdata.web.entity.Question">
+  	UPDATE tb_question
+  	SET
+    	question_title   = #{question_title},
+    	question_content = #{question_content},
+    	question_file    = #{question_file}
+  	WHERE question_idx = #{question_idx}
+  </update>
+
+  <!-- ⑤ 삭제 -->
+  <delete id="deleteQuestion" parameterType="int">
+    DELETE FROM tb_question
+    WHERE question_idx = #{questionIdx}
+  </delete>
+
+</mapper>

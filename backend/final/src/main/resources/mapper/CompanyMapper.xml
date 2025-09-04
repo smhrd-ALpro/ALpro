@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.bigdata.web.mapper.CompanyMapper">
+
+ 	<!-- 회사(사업자) 회원가입 -->
+    <insert id="insertCompany" parameterType="Company">
+        INSERT INTO tb_company
+        (busi_name, busi_num, busi_addr, busi_tel, email, user_id, user_pw, status)
+        VALUES (#{busi_name}, #{busi_num}, #{busi_addr}, #{busi_tel}, #{email}, #{user_id}, #{user_pw}, 'WAIT')
+    </insert>
+
+    <!-- 로그인  -->
+    <select id="findByUserIdForLogin" parameterType="String" resultType="kr.bigdata.web.entity.Company">
+    	SELECT * FROM tb_company WHERE user_id = #{user_id}
+	</select>
+	
+    <!-- 사업자번호 중복 체크 -->
+    <select id="checkBusiNum" parameterType="String" resultType="int">
+        SELECT COUNT(*) FROM tb_company WHERE busi_num = #{busi_num}
+    </select>
+
+    <!-- 회사 아이디 중복 체크 -->
+    <select id="checkCompanyId" parameterType="String" resultType="int">
+        SELECT COUNT(*) FROM tb_company WHERE user_id = #{user_id}
+    </select>
+    
+    
+    
+    <!-- 아이디 찾기 -->
+    <select id="findCompanyIdByNameAndEmail" resultType="String">
+	  	SELECT user_id
+ 		FROM tb_company
+  		WHERE busi_name = #{busiName}
+    	AND email = #{email}
+	</select>
+	
+  	<!-- 비밀번호 변경 -->
+	<update id="updateCompanyPassword">
+	    UPDATE tb_user
+	    SET user_pw = #{user_pw}
+	    WHERE user_id = #{user_id}
+	</update>
+	
+	<!-- 아이디 + 이메일로 기업 회원 조회 (비밀번호 찾기용) -->
+	<select id="findCompanyByIdAndEmail" resultType="kr.bigdata.web.entity.Company">
+	    SELECT *
+	    FROM tb_user
+	    WHERE user_id = #{userId}
+	      AND email = #{email}
+	      AND status = 'ACTIVE'
+	</select>
+    
+    <!-- 마이페이지 비밀번호 변경 -->
+    <update id="updatePassword">
+	    UPDATE tb_company
+	    SET user_pw = #{user_pw}
+	    WHERE user_id = #{user_id}
+	</update>
+    
+    
+     <!-- 사업자번호로 회사 정보 조회 -->
+  <select id="findByBusiNum" parameterType="string" resultType="kr.bigdata.web.entity.Company">
+    SELECT 
+      busi_num,
+      busi_name,
+      busi_addr,
+      busi_tel,
+      created_at
+    FROM tb_company
+    WHERE busi_num = #{busiNum}
+  </select>
+    
+    <!-- 로그인을 한 자기 기업만  -->
+	<select id="findByUserId" resultType="kr.bigdata.web.entity.Company">
+	  SELECT *
+	  FROM tb_company
+	  WHERE user_id = #{user_id}
+	</select>
+    
+    
+    
+    
+</mapper>

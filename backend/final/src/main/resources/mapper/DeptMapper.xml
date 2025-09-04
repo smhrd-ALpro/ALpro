@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.bigdata.web.mapper.DeptMapper">
+
+ 	<!-- 부서 등록 -->
+    <insert id="insertDept" parameterType="kr.bigdata.web.entity.Dept">
+        INSERT INTO tb_dept (dept_reg_num, busi_num, dept_name)
+        VALUES (#{dept_reg_num}, #{busi_num}, #{dept_name})
+    </insert>
+    
+    <!-- 등록번호 중복 확인 -->
+    <select id="countDeptByRegNum" resultType="int">
+       SELECT COUNT(*) FROM tb_dept WHERE busi_num = #{busi_num} AND dept_name = #{dept_name}
+    </select>
+    
+    <select id="selectDeptByRegNum" resultType="kr.bigdata.web.entity.Dept">
+        SELECT 
+            d.dept_idx, d.dept_name, d.dept_reg_num, d.busi_num,
+            c.busi_name, c.busi_tel
+        FROM tb_dept d
+        LEFT JOIN tb_company c ON d.busi_num = c.busi_num
+        WHERE d.dept_reg_num = #{dept_reg_num}
+        LIMIT 1
+    </select>
+    
+    <select id="selectDeptByBusiNum" parameterType="string" resultType="kr.bigdata.web.entity.Dept">
+    	SELECT * FROM tb_dept WHERE busi_num = #{busi_num}
+	</select>
+	
+	
+    <select id="countDeptByBusiNumAndDeptName" resultType="int" parameterType="map">
+	  SELECT COUNT(*)
+	  FROM tb_dept
+	  WHERE busi_num = #{busi_num}
+	    AND dept_name = #{dept_name}
+	</select>
+    
+    
+</mapper>

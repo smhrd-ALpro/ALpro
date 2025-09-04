@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.bigdata.web.mapper.RecordMapper">
+
+<!-- 	<select id="selectBusiNum" parameterType="String" resultType="">
+		select * from 
+	</select> -->
+    
+	<select id="recordUser" resultType="int">
+	    SELECT strength_idx
+	    FROM tb_al_strength
+	    WHERE user_id = #{userId}
+	</select>
+	
+	<select id="recordOutput" resultType="RecordDTO">
+	    SELECT o.*, o.search_time AS created_at
+	    FROM tb_output o
+	    JOIN tb_al_strength s ON o.strength_idx = s.strength_idx
+	    WHERE o.strength_idx IN
+	    <foreach item="idx" collection="idxList" open="(" separator="," close=")">
+	        #{idx}
+	    </foreach>
+	    ORDER BY o.search_time DESC
+    </select>
+    
+    <select id="selectBookmarkedRecords" resultType="int">
+	    SELECT strength_idx
+	    FROM tb_al_strength
+	    WHERE user_id = #{userId}
+	      AND bookmark = 1
+	</select>
+    
+    
+	<select id="getBookmarkStatus" resultType="Integer">
+        SELECT bookmark
+        FROM tb_al_strength
+        WHERE user_id = #{userId} AND strength_idx = #{strengthIdx}
+    </select>
+
+    <update id="updateBookmark" parameterType="map">
+	    UPDATE tb_al_strength
+	    SET bookmark = #{num}
+	    WHERE user_id = #{userId} AND strength_idx = #{strengthIdx}
+	</update>
+
+
+
+</mapper>

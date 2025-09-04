@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.bigdata.web.mapper.FastapiMapper">
+
+    <insert id="strength" parameterType="tbAlStrength" useGeneratedKeys="true" keyProperty="strengthIdx">
+        INSERT INTO tb_al_strength (user_id, busi_num, ultimate_tensile_strength, yield_strength, hardness, elongation)
+        VALUES (#{userId}, #{busiNum}, #{ultimateTensileStrength}, #{yieldStrength}, #{hardness}, #{elongation})
+    </insert>
+    
+    <insert id="predict" parameterType="tbOutPut">
+    	INSERT INTO tb_output (
+                strength_idx,
+                first_temperature, first_time, second_temperature, second_time,
+                aging_temperature, aging_time,
+                si, cu, fe, mn, mg, sc, zr, al,
+                ultimate_tensile_strength_result, yield_strength_result, elongation_result, hardness_result,
+                error, r2_score, mse, mae, search_time, additional_learning
+                ) VALUES (#{strengthIdx}, #{firstTemperature}, #{firstTime}, #{secondTemperature}, #{secondTime}, 
+                #{agingTemperature}, #{agingTime}, #{si}, #{cu}, #{fe}, #{mn}, #{mg}, #{sc}, #{zr}, #{al}, 
+                #{ultimateTensileStrengthResult}, #{yieldStrengthResult}, #{elongationResult}, #{hardnessResult}, 
+                #{error}, #{r2_score}, #{mse}, #{mae}, NOW(), #{additionalLearning})
+    </insert>
+
+
+</mapper>

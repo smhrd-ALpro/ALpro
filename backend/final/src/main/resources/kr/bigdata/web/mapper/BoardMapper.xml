@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <!--반드시 namspace는 sql구문을 호출하는 .java 파일의 qualified name과 일치해야함-->
+<mapper namespace="kr.bigdata.web.mapper.BoardMapper">
+
+  <select id="selectAll" resultType="Board">
+    select * from board order by idx DESC
+  </select>
+  
+ <!-- <select id="detail" parameterType="int" resultType="Board">
+  	select * from board where IDX=#{num}
+  </select>-->
+  
+ <!-- <update id="updateBoard">
+ 	update board set count = count+1 where idx=#{idx}
+ </update>-->
+ 
+<!-- <select id="search" parameterType="SearchCriteria" resultType="Board">
+ 	select * from board where ${filter} like '%'||#{searchContent}||'%'
+ </select>  -->
+ 
+  <select id="search" parameterType="SearchCriteria" resultType="Board">
+ 	select * from board 
+ 	<include refid="searchOption"/>
+ </select>
+ 
+ <!-- mybatis를 활용한 동적쿼리문(조건, 반복문) -->
+  <sql id="searchOption">
+  	<if test="filter=='작성자'">
+  		where writer like '%'||#{searchContent}||'%'
+  	</if>
+  	<if test="filter=='제목'">
+  		where title like '%'||#{searchContent}||'%'
+  	</if>
+  	<if test="filter=='내용'">
+  		where content like '%'||#{searchContent}||'%'
+  	</if>
+  </sql> 
+  
+  <insert id="post" parameterType="Board">
+  	insert into board(idx, title, writer, count, content) 
+  			values(BOARD_IDX.NEXTVAL, #{title}, #{writer}, #{count}, #{content})
+  </insert>
+  
+  
+</mapper>
