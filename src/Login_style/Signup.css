@@ -1,0 +1,143 @@
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+  background-color: white;
+}
+
+.resetpw-box {
+  width: 100%;
+  max-width: 480px;
+  background: transparent;
+}
+
+form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+}
+
+/* 기본 입력창 스타일 */
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #eeeeee;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 중복확인/인증요청 버튼 스타일 */
+.input-with-button {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-button input {
+  flex: 1;
+}
+
+.input-with-button button {
+  background-color: #bdbdbd;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.input-with-button button:hover {
+  background-color: #56c1b2;
+}
+
+/* 이메일 */
+.email-group .email-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.email-inputs input,
+.email-inputs select {
+  flex: 1;
+}
+
+/* 이메일 중복확인 버튼 */
+.email-inputs .input-with-button {
+  flex: none;
+}
+
+/* 최종 회원가입 버튼 */
+.verify-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #cfcfcf; /* 연회색 */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.verify-btn:hover {
+  background-color: #b5b5b5;
+}
+
+.verify-btn:active {
+  transform: scale(0.98);
+}
+
+.signup-title {
+  text-align: center;
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* 이메일 인증하기/확인 버튼 스타일 */
+.sign-verify-btn {
+  background-color: #bdbdbd;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+  margin-right: 8px;
+}
+
+.sign-verify-btn:hover {
+  background-color: #56c1b2;
+}
+
+/* 이메일 인증번호 입력 영역 */
+.email-group input[type="text"] {
+  width: 150px;
+  margin-right: 8px;
+}

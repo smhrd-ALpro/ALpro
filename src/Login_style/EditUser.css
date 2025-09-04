@@ -1,0 +1,275 @@
+/* EditUser.css */
+
+.edit-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  margin-top: 70px;
+}
+
+.edit-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.edit-profile-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid #f3f4f6;
+  margin: 0 auto 1rem;
+  display: block;
+  object-fit: cover;
+  background-color: #f9fafb;
+}
+
+.edit-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.edit-subtitle {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.edit-form-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.edit-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  min-width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.edit-input-container {
+  flex: 1;
+  position: relative;
+}
+
+.edit-required {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.edit-input,
+.edit-textarea,
+.edit-select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease-in-out;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.edit-input:focus,
+.edit-textarea:focus,
+.edit-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.edit-input::placeholder,
+.edit-textarea::placeholder {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.edit-input-error {
+  border-color: #ef4444 !important;
+}
+
+.edit-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.edit-error-message {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 0.25rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.edit-nickname-container {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.edit-duplicate-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #059669;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #059669;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.edit-duplicate-btn:hover {
+  background-color: #047857;
+}
+
+.edit-email-container {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.edit-email-at {
+  font-size: 1rem;
+  color: #374151;
+}
+
+.edit-select {
+  min-width: 120px;
+}
+
+.edit-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edit-tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.edit-tag-programming {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.edit-tag-design {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.edit-tag-photography {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.edit-tag-etc {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.edit-button {
+  padding: 0.75rem 2rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  min-width: 80px;
+}
+
+.edit-button-cancel {
+  background-color: #ffffff;
+  color: #374151;
+}
+
+.edit-button-cancel:hover {
+  background-color: #f9fafb;
+}
+
+.edit-button-submit {
+  background-color: #059669;
+  color: white;
+  border-color: #059669;
+}
+
+.edit-button-submit:hover {
+  background-color: #047857;
+  border-color: #047857;
+}
+
+.edit-button:active {
+  transform: translateY(0);
+}
+
+.edit-button-logout {
+  background-color: #f44336;
+  color: white;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .edit-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .edit-form-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  
+  .edit-label {
+    text-align: left;
+    min-width: auto;
+  }
+  
+  .edit-buttons {
+    flex-direction: column;
+  }
+  
+  .edit-button {
+    width: 100%;
+  }
+}
+
+/* 접근성 개선 */
+@media (prefers-reduced-motion: reduce) {
+  .edit-input,
+  .edit-textarea,
+  .edit-button {
+    transition: none;
+  }
+}

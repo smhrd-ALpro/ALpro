@@ -1,0 +1,177 @@
+/* Header Styles */
+.mypage-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: white;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  margin-left: 18px;
+}
+
+/* 데스크톱에서 사이드바가 있을 때 header 조정 */
+@media (min-width: 768px) {
+  .mypage-header {
+    left: 250px; /* 사이드바 너비만큼 */
+    padding-left: 2rem;
+  }
+}
+
+.mypage-search-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.mypage-search-input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  padding-right: 2.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.mypage-search-input:focus {
+  grid: 2px;
+  outline-color: #3b82f6;
+  fill-opacity: 0.2;
+  border-color: #3b82f6;
+}
+
+.mypage-search-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.mypage-search-btn:hover {
+  color: #6b7280;
+}
+
+.mypage-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.mypage-notification-btn {
+  padding: 0.5rem;
+  color: #9ca3af;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  border-radius: 0.375rem;
+}
+
+.mypage-notification-btn:hover {
+  color: #374151;
+  background-color: #f9fafb;
+}
+
+.mypage-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.mypage-user-profile:hover {
+  background-color: #f9fafb;
+}
+
+.mypage-user-icon {
+  color: #6b7280;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mypage-user-name {
+  color: #374151;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 767px) {
+  .mypage-header {
+    left: 0;
+    padding: 0.75rem 1rem;
+    height: 60px;
+  }
+  
+  .mypage-search-container {
+    max-width: 200px;
+  }
+  
+  .mypage-search-input {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    padding-right: 2rem;
+  }
+  
+  .mypage-header-actions {
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+  }
+  
+  .mypage-user-name {
+    display: none; /* 모바일에서는 이름 숨김 */
+  }
+  
+  .mypage-notification-btn,
+  .mypage-user-profile {
+    padding: 0.4rem;
+  }
+}
+
+/* 태블릿 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mypage-header {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  .mypage-search-container {
+    max-width: 300px;
+  }
+}
+
+/* 컨텐츠 영역이 header에 가려지지 않도록 */
+.mypage-content {
+  margin-top: 70px;
+}
+
+@media (max-width: 767px) {
+  .mypage-content {
+    margin-top: 60px;
+  }
+}
+
+.welcome-message {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #374151;
+}

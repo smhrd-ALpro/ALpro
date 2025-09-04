@@ -1,0 +1,116 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* 변경됨 */
+  padding: 20px;
+}
+
+.login-box {
+  background-color: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); /* 더 부드럽게 */
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+.input-section input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+  background-color: #f8f8f8; /* 부드러운 배경 */
+  font-size: 15px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.options .link-btn {
+  background: none;
+  border: none;
+  color: #777;
+  margin-right: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #56c1b2; /* 민트 */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #bdbdbd; /* 회색 */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Hover 효과를 버튼 색상에 맞게 변경 */
+.login-btn:hover {
+  background-color: #47b3a4;
+}
+
+.signup-btn:hover {
+  background-color: #a3a3a3;
+}
+
+/* Active 효과 */
+.login-btn:active,
+.signup-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 24px;
+  }
+
+  .options {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .options .link-btn {
+    margin-bottom: 6px;
+  }
+
+  .logo-section img {
+    width: 140px;
+    height: 140px;
+  }
+}
